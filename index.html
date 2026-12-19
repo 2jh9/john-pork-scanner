@@ -13,6 +13,27 @@
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
+  <!-- Pre-Launch 3-Step Disclaimer Gate -->
+  <div class="pork-gate" id="porkGate" role="dialog" aria-modal="true" aria-labelledby="porkGateTitle">
+    <div class="pork-gate-card" id="porkGateCard">
+      <div class="gate-badge">⚠️ DISCLAIMER</div>
+      <div class="gate-avatar-wrap" aria-hidden="true">
+        <img src="johnpork.jpeg" alt="" class="gate-avatar">
+      </div>
+      <h2 class="gate-title" id="porkGateTitle">trigger warning: extreme john pork-ing</h2>
+      <p class="gate-sub" id="porkGateSub">You are about to enter an unrestricted John Pork scanning zone. Confirm 3 times to proceed.</p>
+
+      <div class="gate-dots" aria-label="Confirmation step">
+        <span class="gate-dot active" data-step="0"></span>
+        <span class="gate-dot" data-step="1"></span>
+        <span class="gate-dot" data-step="2"></span>
+      </div>
+
+      <button type="button" class="btn btn-primary gate-btn" id="porkGateBtn">u sure?</button>
+      <p class="gate-counter" id="porkGateCounter">Confirmation 1 of 3</p>
+    </div>
+  </div>
+
   <div class="app-shell">
     <!-- Top Bar -->
     <header class="top-bar">

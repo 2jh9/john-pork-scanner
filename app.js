@@ -400,6 +400,68 @@
     renderGallery();
   });
 
+  // Pre-launch 3-step disclaimer gate
+  const porkGate = document.getElementById('porkGate');
+  const porkGateCard = document.getElementById('porkGateCard');
+  const porkGateSub = document.getElementById('porkGateSub');
+  const porkGateBtn = document.getElementById('porkGateBtn');
+  const porkGateCounter = document.getElementById('porkGateCounter');
+  const gateDots = document.querySelectorAll('.gate-dot');
+
+  const GATE_STEPS = [
+    {
+      btn: 'u sure?',
+      sub: 'You are about to enter an unrestricted John Pork scanning zone. Confirm 3 times to proceed.',
+      counter: 'Confirmation 1 of 3',
+      urgent: false
+    },
+    {
+      btn: 'u rlly sure?',
+      sub: 'Serious warning: once the extreme John Pork-ing starts, there is no going back.',
+      counter: 'Confirmation 2 of 3',
+      urgent: false
+    },
+    {
+      btn: 'last chance to run!',
+      sub: 'Final warning. Tap below to accept extreme John Pork-ing and enter PorkScan.',
+      counter: 'Confirmation 3 of 3',
+      urgent: true
+    }
+  ];
+
+  let gateStep = 0;
+
+  if (porkGate && porkGateBtn) {
+    porkGateBtn.addEventListener('click', () => {
+      gateStep += 1;
+
+      if (gateStep >= GATE_STEPS.length) {
+        porkGate.classList.add('leaving');
+        if (navigator.vibrate) navigator.vibrate([25, 25, 45]);
+        setTimeout(() => {
+          porkGate.hidden = true;
+        }, 280);
+        return;
+      }
+
+      const step = GATE_STEPS[gateStep];
+      porkGateBtn.textContent = step.btn;
+      porkGateSub.textContent = step.sub;
+      porkGateCounter.textContent = step.counter;
+      porkGateBtn.classList.toggle('urgent', step.urgent);
+
+      gateDots.forEach((dot, idx) => {
+        dot.classList.toggle('done', idx < gateStep);
+        dot.classList.toggle('active', idx === gateStep);
+      });
+
+      porkGateCard.classList.remove('shake');
+      void porkGateCard.offsetWidth;
+      porkGateCard.classList.add('shake');
+      if (navigator.vibrate) navigator.vibrate(35);
+    });
+  }
+
   // Boot
   async function boot() {
     try {
